@@ -13,12 +13,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.example.myapplication.ui.theme.MyApplicationTheme
+import com.google.firebase.FirebaseApp
+import com.google.firebase.appcheck.FirebaseAppCheck
+import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Configure Firebase App Check for emulator testing
+        FirebaseApp.initializeApp(this)
+
+        FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
+            DebugAppCheckProviderFactory.getInstance()
+        )
+
         enableEdgeToEdge()
+
         setContent {
             MyApplicationTheme {
                 MainAppContainer()
@@ -46,7 +57,7 @@ fun MainAppContainer() {
                 // Schedule: timetable module (add, view and delete classes)
                 AppTab.SCHEDULE -> TimetableFeatureContainer()
                 // AI Assistant: module not built yet
-                AppTab.AI_ASSISTANT -> ComingSoon("AI Assistant")
+                AppTab.AI_ASSISTANT ->AIAssistantScreen()
                 // Map module: map + report hazard flow, with live Firestore reports
                 AppTab.MAP -> AppNavigation()
                 // Profile: module not built yet
